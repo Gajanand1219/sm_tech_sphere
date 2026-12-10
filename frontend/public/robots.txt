@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://smtechsphere-virid.vercel.app/sitemap.xml
+Sitemap: https://www.enviquosm.com/sitemap.xml
