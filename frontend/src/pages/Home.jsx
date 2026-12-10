@@ -749,7 +749,9 @@ export default function Home() {
 
                 <div className="contact-person-card" align="center">
                   <div className="contact-person-top">
-                    <div className="contact-person-avatar">EN</div>
+                     <div className="contact-person-avatar">
+                    <img src="/image.png" alt="ENVIQUO Logo" />
+                  </div>
                     <div>
                       <span className="contact-person-label">
                         {t('homeDirectContact')}
