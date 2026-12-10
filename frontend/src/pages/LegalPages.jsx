@@ -165,7 +165,9 @@ function LegalFooter() {
     <footer className="lg-footer">
       <div className="lg-footer-in">
         <div className="lg-f-brand">
-          <span className="lg-f-mark">E</span>
+          <div className="lg-f-mark">
+          <img src="/image.png" alt="ENVIQUO Logo" />
+        </div>
           <div><b>ENVIQUO</b><small>Diagnose. Match. Solution.</small></div>
         </div>
         <nav className="lg-f-links">
@@ -572,6 +574,48 @@ export default function LegalPages() {
    ========================================================= */
 const styles = `
 /* ============ BASE ============ */
+
+.lg-f-mark {
+  width: 65px;
+  height: 65px;
+  min-width: 65px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 2px solid #087f45;
+  box-shadow: 0 3px 12px rgba(8,127,69,.25);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.lg-f-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 5px;
+  display: block;
+}
+
+.lg-f-mark:hover {
+  transform: scale(1.08);
+  box-shadow: 0 5px 16px rgba(8,127,69,.35);
+}
+
+.lg-f-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 5px;
+  display: block;
+}
+
+.lg-f-mark:hover {
+  transform: scale(1.08);
+  box-shadow: 0 5px 16px rgba(8, 127, 69, 0.3);
+}
+
 .lg-page{
   position:relative;isolation:isolate;overflow:hidden;
   background:#f4f7fb;color:#0f2438;min-height:80vh;
