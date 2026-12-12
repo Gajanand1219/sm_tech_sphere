@@ -762,7 +762,7 @@ export default function Home() {
                   </div>
 
                   <a
-                    href="mailto:smtechsphere2910@gmail.com"
+                    href="mailto:satyapal2910@enviquosm.com"
                     className="contact-direct-link"
                   >
                     <div className="contact-direct-icon contact-email-icon">
@@ -770,7 +770,7 @@ export default function Home() {
                     </div>
                     <div className="contact-direct-content">
                       <span>{t('homeEmailLabel')}</span>
-                      <strong>smtechsphere2910@gmail.com</strong>
+                      <strong>satyapal2910@enviquosm.com</strong>
                     </div>
                     <span className="contact-direct-arrow">→</span>
                   </a>
@@ -951,10 +951,10 @@ export default function Home() {
 
         <a
           className="footer-contact__email"
-          href="mailto:smtechsphere2910@gmail.com"
+          href="mailto:support@enviquosm.com"
         >
           <span className="footer-contact__icon">✉</span>
-          smtechsphere2910@gmail.com
+          support@enviquosm.com
         </a>
 
         <p className="footer-contact__country">
