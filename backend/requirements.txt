@@ -13,3 +13,5 @@ google-genai
 groq
 python-dotenv
 pymysql
+httpx
+sib-api-v3-sdk
