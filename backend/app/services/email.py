@@ -1695,8 +1695,8 @@ def email_template(
 
                 <br>
 
-                This is an automated notification.
-                Please do not reply directly to this email.
+                <p>For any questions or assistance, please contact us at <a href="mailto:support@enviquosm.com">support@enviquosm.com</a>.</p>
+<p>We’re happy to help and look forward to hearing from you.</p>
 
             </div>
 
