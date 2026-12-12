@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import Navbar from '../components/Navbar'
 
 const company = 'ENVIQUO SM PVT. LTD.'
-const email = 'smtechsphere2910@gmail.com'
+const email = 'support@enviquosm.com'
 const phone = '+91 91127 67997'
 
 /* =========================================================
