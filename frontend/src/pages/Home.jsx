@@ -10,6 +10,7 @@ import { useLanguage } from '../context/LanguageContext'
    SOLUTIONS — keyed for i18n
    ========================================================= */
 
+
 const solutionsList = [
   {
     id: 'water',
