@@ -153,9 +153,9 @@ function Footer() {
 
               <a
                 className="footer-contact__email"
-                href="mailto:smteschsphere2910@gmail.com"
+                href="mailto:support@enviquosm.com"
               >
-                ✉ smteschsphere2910@gmail.com
+                ✉ support@enviquosm.com
               </a>
 
               <p className="footer-contact__country">
