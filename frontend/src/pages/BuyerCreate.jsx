@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import API from '../services/api'
 import '../styles/BuyerCreate.css'
 import { useAuth } from '../context/AuthContext'
+import html2pdf from 'html2pdf.js'
 
 const STEPS = [
   'Domain',
