@@ -287,71 +287,30 @@ const progress = visibleQuestions.length
 
   /* ---------- Download as formatted report (HTML → printable) ---------- */
   function downloadReview() {
-    const rows = visibleQuestions
-      .map((q) => `
-        <tr>
-          <td class="q">${escapeHtml(q.question_text)}${q.required ? ' <span class="req">*</span>' : ''}</td>
-          <td class="a">${escapeHtml(answers[q.field_key] || 'Not answered')}</td>
-        </tr>`)
-      .join('')
+  const element = document.querySelector('.ev-report')
 
-    const html = `<!DOCTYPE html>
-<html><head><meta charset="utf-8"/>
-<title>Enquiry Review — ENVIQUO</title>
-<style>
-  *{box-sizing:border-box}
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0f2a4a;margin:0;padding:32px;background:#f3f6fa}
-  .sheet{max-width:820px;margin:0 auto;background:#fff;border-radius:16px;padding:34px 38px;box-shadow:0 20px 50px -20px rgba(15,42,74,.35)}
-  .brand{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1e9bc9;padding-bottom:14px;margin-bottom:22px}
-  .brand h1{margin:0;font-size:20px;letter-spacing:.08em}
-  .brand small{color:#5c6b80}
-  .badge{background:#e8f4fa;color:#12406f;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.08em}
-  h2{font-size:15px;color:#12406f;margin:24px 0 8px;text-transform:uppercase;letter-spacing:.06em}
-  .meta{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px}
-  .meta div{background:#f6f9fc;border:1px solid #e0e7f0;border-radius:10px;padding:10px 14px}
-  .meta span{display:block;font-size:11.5px;color:#5c6b80;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
-  .meta strong{font-size:14px;font-weight:600}
-  table{width:100%;border-collapse:collapse;margin-top:8px}
-  td{border:1px solid #e0e7f0;padding:11px 13px;vertical-align:top;font-size:13.5px}
-  td.q{background:#f6f9fc;width:55%;font-weight:600}
-  td.a{color:#183958}
-  .req{color:#a3200f}
-  .foot{margin-top:28px;padding-top:14px;border-top:1px solid #e0e7f0;font-size:11.5px;color:#5c6b80;text-align:center}
-</style></head><body>
-  <div class="sheet">
-    <div class="brand">
-      <div>
-        <h1>ENVIQUO</h1>
-        <small>ENVIQUO · Buyer Enquiry Report</small>
-      </div>
-      <span class="badge">ENQUIRY REVIEW</span>
-    </div>
-
-    <h2>Enquiry Details</h2>
-    <div class="meta">
-      <div><span>Domain</span><strong>${escapeHtml(selectedDomain?.name || '—')}</strong></div>
-      <div><span>Category</span><strong>${escapeHtml(category || '—')}</strong></div>
-      <div><span>Sub-category</span><strong>${escapeHtml(selectedProblem?.sub_domain || selectedProblem?.name || '—')}</strong></div>
-      <div><span>Title</span><strong>${escapeHtml(title || '—')}</strong></div>
-    </div>
-
-    <h2>Technical Questionnaire</h2>
-    <table>
-      <tbody>${rows || '<tr><td colspan="2">No questions configured.</td></tr>'}</tbody>
-    </table>
-
-    <div class="foot">Generated on ${new Date().toLocaleString()} · ENVIQUO SM Pvt Ltd</div>
-  </div>
-</body></html>`
-
-    const blob = new Blob([html], { type: 'text/html;charset=utf-8' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'ENVIQUO-Enquiry-Review.html'
-    a.click()
-    URL.revokeObjectURL(url)
+  if (!element) {
+    notify('Report not found.')
+    return
   }
+
+  const options = {
+    margin: 10,
+    filename: 'ENVIQUO-Enquiry-Review.pdf',
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: {
+      scale: 2,
+      useCORS: true
+    },
+    jsPDF: {
+      unit: 'mm',
+      format: 'a4',
+      orientation: 'portrait'
+    }
+  }
+
+  html2pdf().set(options).from(element).save()
+}
 
   function escapeHtml(s) {
     return String(s ?? '').replace(/[&<>"']/g, (c) => ({
