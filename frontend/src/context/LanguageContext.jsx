@@ -26,7 +26,7 @@ const translations = {
     footerJoinNetwork: 'Join Network',
     footerContact: 'Contact',
     footerContactLink: 'Contact',
-    footerTagline: 'Diagnose. Match. Solution.',
+    footerTagline: 'Diagnose. Match. Solve.',
     footerCountry: 'India',
     footerRights: '© 2026 Enviquo SM Pvt. Ltd.',
 
@@ -346,7 +346,7 @@ const translations = {
         // ================= Home page =================
     homeHeroLabel: '⚡ Industrial B2B Techsphere Network',
     homeHeroTitle: 'ENVIQUO',
-    homeHeroTagline: '// DIAGNOSE. MATCH. SOLUTION.',
+    homeHeroTagline: '// DIAGNOSE. MATCH. SOLVE.',
     homeHeroDesc:
       'We connect genuine industrial requirements with qualified engineering, EPC, and technology service providers through a structured and transparent technical matching platform.',
 
