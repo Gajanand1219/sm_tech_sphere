@@ -10,9 +10,11 @@ function formatAnswer(raw) {
   if (!raw || typeof raw !== 'string') return null
 
   const text = raw
-    .replace(/\r\n/g, '\n')
-    .replace(/\r/g, '\n')
-    .trim()
+     .replace(/\r\n/g, '\n')
+     .replace(/\r/g, '\n')
+     .replace(/<br\s*\/?>/gi, '\n')
+     .replace(/&lt;br\s*\/?&gt;/gi, '\n')
+     .trim()
 
   const lines = text.split('\n')
 
