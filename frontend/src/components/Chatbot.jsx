@@ -12,12 +12,10 @@ function formatAnswer(raw) {
   const text = raw
      .replace(/\r\n/g, '\n')
      .replace(/\r/g, '\n')
-     .replace(/<br\s*\/?>/gi, (match, offset, str) => {
-       // If actual newlines already exist, preserve the structure
-       if (str.includes('\n')) return match
-       return '\n'
-     })
-     .trim()
+
+   const formattedText = text.includes('\n')
+        ? text.trim()
+        : text.replace(/<br\s*\/?>/gi, '\n').trim()
 
   const lines = text.split('\n')
 
