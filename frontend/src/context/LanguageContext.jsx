@@ -453,7 +453,7 @@ const translations = {
     homePhoneLabel: 'Phone',
 
     homeContactPoint1: 'Share your requirement',
-    homeContactPoint2: 'Technical Information',
+    homeContactPoint2: 'Technical information',
     homeContactPoint3: 'Connect with relevant specialists',
 
     homeSendEnquiry: 'Send an Enquiry',
