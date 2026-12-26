@@ -28,7 +28,7 @@ const translations = {
     footerContactLink: 'Contact',
     footerTagline: 'Diagnose. Match. Solve.',
     footerCountry: 'India',
-    footerRights: '© 2026 Enviquo SM Pvt. Ltd.',
+    footerRights: '© 2026 Enviquo SM LLP',
 
     footerDomains: 'Water • Waste • Solar • ESG • SPCB',
 
