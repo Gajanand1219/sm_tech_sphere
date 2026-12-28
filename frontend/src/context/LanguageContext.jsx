@@ -368,7 +368,7 @@ const translations = {
     homeAboutTitle: 'Who We Are',
    
     homeAboutDesc:
-      'ENVIQUO is an industrial B2B platform designed to connect genuine project requirements with relevant engineering, EPC, and technology specialists. We structure requirements, technical information, and matching workflows to make industrial project discovery simpler and more organized.',
+      'ENVIQUO is an industrial B2B platform designed to connect genuine project requirements with relevant engineering, EPC, and technology specialists. We structure requirements, Technical information, and matching workflows to make industrial project discovery simpler and more organized.',
   
 
     // Domain names on home
