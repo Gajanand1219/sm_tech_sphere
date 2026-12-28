@@ -364,7 +364,7 @@ const translations = {
     homeTimerSub: '240-Hour Response Window',
 
     // About
-    homeAboutLabel: 'ABOUT US',
+    homeAboutLabel: 'About Us',
     homeAboutTitle: 'Who We Are',
    
     homeAboutDesc:
@@ -380,7 +380,7 @@ const translations = {
       'AIR POLLUTION & ENVIRONMENTAL LEGAL SERVICES',
 
     // Vision / Mission
-    homePurposeLabel: 'OUR PURPOSE',
+    homePurposeLabel: 'Our Purpose',
     homeVisionMission: 'VISION & MISSION',
     homeVisionLabel: 'Our Vision',
     homeVisionTitle: 'Building a Trusted Industrial Ecosystem',
