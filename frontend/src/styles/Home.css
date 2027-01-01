@@ -3502,8 +3502,6 @@
   }
 }
 
-
-
 .contact-person-avatar {
   width: 65px;
   height: 65px;
@@ -3521,4 +3519,228 @@
   height: 100%;
   object-fit: contain;
   display: block;
+}
+
+
+
+
+/* =========================================================
+   HERO LENS — screenshot-style animated graphic
+   ========================================================= */
+
+.hero__right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-lens {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hero-lens__glow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 45% 45%,
+    rgba(2, 146, 198, 0.22),
+    rgba(19, 159, 88, 0.14) 45%,
+    transparent 70%
+  );
+  filter: blur(40px);
+  animation: lensBreathe 6s ease-in-out infinite;
+}
+
+@keyframes lensBreathe {
+  50% { transform: scale(1.08); opacity: 0.8; }
+}
+
+.hero-lens__svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 30px 50px rgba(2, 100, 140, 0.22));
+}
+
+/* blue ring draw-in */
+.hero-lens__ring {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: lensDraw 1.8s 0.3s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+
+@keyframes lensDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* scanning arc */
+.hero-lens__scan {
+  transform-origin: 221px 226px;
+  animation: lensSpin 5s linear infinite;
+  opacity: 0;
+  animation-delay: 2s;
+  animation-fill-mode: both;
+}
+
+@keyframes lensSpin {
+  from { transform: rotate(0); opacity: 1; }
+  to   { transform: rotate(360deg); opacity: 1; }
+}
+
+/* green diamond pop + pulse */
+.hero-lens__diamond {
+  transform-origin: 221px 226px;
+  transform: scale(0);
+  animation:
+    lensPop 0.7s 1.6s cubic-bezier(0.3, 1.6, 0.5, 1) forwards,
+    lensPulse 2.6s 2.6s ease-in-out infinite;
+}
+
+@keyframes lensPop {
+  to { transform: scale(1); }
+}
+
+@keyframes lensPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.14); }
+}
+
+/* green drop */
+.hero-lens__drop {
+  transform-origin: 318px 322px;
+  transform: scale(0) rotate(-20deg);
+  animation: lensDropIn 0.9s 1.9s cubic-bezier(0.3, 1.4, 0.5, 1) forwards;
+}
+
+@keyframes lensDropIn {
+  to { transform: none; }
+}
+
+/* falling drip */
+.hero-lens__drip {
+  opacity: 0;
+  animation: lensDrip 3.2s 3s ease-in infinite;
+}
+
+@keyframes lensDrip {
+  0%   { transform: translateY(-40px); opacity: 0; }
+  15%  { opacity: 1; }
+  70%  { transform: translateY(40px); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* faint inner grid */
+.hero-lens__grid {
+  opacity: 0;
+  animation: lensFade 1s 1.2s forwards;
+}
+
+@keyframes lensFade {
+  to { opacity: 1; }
+}
+
+/* floating orbs */
+.hero-lens__orb {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(10, 45, 65, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  white-space: nowrap;
+  box-shadow: 0 12px 30px -12px rgba(10, 45, 65, 0.25);
+  opacity: 0;
+  animation: orbIn 0.7s forwards, orbFloat 6s ease-in-out infinite;
+}
+
+.hero-lens__orb > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.hero-lens__orb--1 { left: -8%;  top: 6%;     animation-delay: 2.2s, 2.9s; }
+.hero-lens__orb--2 { right: -6%; top: 4%;     animation-delay: 2.4s, 3.4s; }
+.hero-lens__orb--3 { right: -12%;top: 42%;    animation-delay: 2.6s, 3.1s; }
+.hero-lens__orb--4 { left: -16%; top: 48%;    animation-delay: 2.8s, 3.6s; }
+.hero-lens__orb--5 { left: -6%;  bottom: 14%; animation-delay: 3s, 3.2s; }
+
+@keyframes orbIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.9); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes orbFloat {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -8px; }
+}
+
+/* 94% match pill */
+.hero-lens__pill {
+  position: absolute;
+  left: 18%;
+  bottom: -5%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: linear-gradient(
+    115deg,
+    #1aa9df 0%,
+    #0292c6 30%,
+    #139f58 70%,
+    #3bb55c 100%
+  );
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 18px 40px -12px rgba(2, 146, 198, 0.7);
+  opacity: 0;
+  animation: orbIn 0.7s 3.6s forwards;
+}
+
+.hero-lens__pill b {
+  font-size: 17px;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 1000px) {
+  .hero-lens { max-width: 400px; margin-top: 20px; }
+  .hero-lens__orb--1 { left: 0; }
+  .hero-lens__orb--4 { left: -2%; }
+  .hero-lens__orb--3 { right: 0; }
+  .hero-lens__orb--5 { left: 0; }
+}
+
+@media (max-width: 640px) {
+  .hero-lens { max-width: 310px; margin-top: 6px; }
+  .hero-lens__orb { font-size: 11.5px; padding: 6px 10px; }
+  .hero-lens__orb--2,
+  .hero-lens__orb--5 { display: none; }
+  .hero-lens__pill { left: 4%; bottom: -6%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-lens__ring { stroke-dashoffset: 0; }
+  .hero-lens__diamond,
+  .hero-lens__drop { transform: none; }
+  .hero-lens__orb,
+  .hero-lens__pill { opacity: 1; }
+  .hero-lens__glow,
+  .hero-lens__scan,
+  .hero-lens__drip { animation: none; }
 }
