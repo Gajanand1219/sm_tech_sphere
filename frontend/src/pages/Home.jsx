@@ -10,7 +10,6 @@ import { useLanguage } from '../context/LanguageContext'
    SOLUTIONS — keyed for i18n
    ========================================================= */
 
-
 const solutionsList = [
   {
     id: 'water',
@@ -84,12 +83,9 @@ const solutionsList = [
    ========================================================= */
 
 const workflowStepKeys = [
-  'workflowStep1Title', // Buyer Requirement
-  'workflowStep2Title', // Technical Dossier
-  'workflowStep3Title', // Verified Vendor Match
-  // NOTE: These keys are already used on About page.
-  // For Home, we need shorter step labels.
-  // Using dedicated keys below ↓
+  'workflowStep1Title',
+  'workflowStep2Title',
+  'workflowStep3Title',
 ]
 
 /* =========================================================
@@ -171,6 +167,144 @@ function Counter({ end, suffix = '', duration = 3500 }) {
       {String(count).padStart(2, '0')}
       {suffix}
     </span>
+  )
+}
+
+/* =========================================================
+   HERO LENS — screenshot-style animated SVG
+   ========================================================= */
+
+function HeroLens() {
+  return (
+    <div className="hero-lens" aria-hidden="true">
+      <div className="hero-lens__glow" />
+
+      <svg className="hero-lens__svg" viewBox="0 0 512 512">
+        <defs>
+          <linearGradient
+            id="lensDrop"
+            x1="330"
+            y1="330"
+            x2="480"
+            y2="450"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop stopColor="#0d9455" />
+            <stop offset="1" stopColor="#3bb55c" />
+          </linearGradient>
+
+          <radialGradient id="lensGlass" cx="40%" cy="35%" r="70%">
+            <stop stopColor="#ffffff" stopOpacity="1" />
+            <stop offset="1" stopColor="#e4f3f9" stopOpacity="1" />
+          </radialGradient>
+
+          <linearGradient id="lensScan" x1="0" y1="0" x2="1" y2="0">
+            <stop stopColor="#fff" stopOpacity="0" />
+            <stop offset="1" stopColor="#bff0ff" stopOpacity=".95" />
+          </linearGradient>
+        </defs>
+
+        <circle cx="221" cy="226" r="134" fill="url(#lensGlass)" />
+
+        <g className="hero-lens__grid">
+          <path
+            d="M120 226h202M221 125v202M150 155l142 142M292 155L150 297"
+            stroke="rgba(60,196,242,.12)"
+            strokeWidth="1"
+          />
+          <circle
+            cx="221"
+            cy="226"
+            r="70"
+            fill="none"
+            stroke="rgba(60,196,242,.14)"
+            strokeDasharray="3 6"
+          />
+          <circle
+            cx="221"
+            cy="226"
+            r="105"
+            fill="none"
+            stroke="rgba(60,196,242,.08)"
+          />
+        </g>
+
+        <circle
+          className="hero-lens__ring"
+          cx="221"
+          cy="226"
+          r="162"
+          fill="none"
+          stroke="#0292c6"
+          strokeWidth="56"
+          pathLength="100"
+        />
+
+        <g className="hero-lens__scan">
+          <circle
+            cx="221"
+            cy="226"
+            r="162"
+            fill="none"
+            stroke="url(#lensScan)"
+            strokeWidth="6"
+            strokeLinecap="round"
+            strokeDasharray="18 82"
+            pathLength="100"
+            opacity=".85"
+          />
+        </g>
+
+        <path
+          className="hero-lens__diamond"
+          d="M221 174 L256 226 L221 279 L186 226 Z"
+          fill="#139f58"
+        />
+
+        <path
+          className="hero-lens__drop"
+          d="M318 322 C385 332 452 346 474 376 C496 406 490 458 446 472 C404 485 372 463 359 432 C346 400 336 362 318 322 Z"
+          fill="url(#lensDrop)"
+        />
+
+        <circle
+          className="hero-lens__drip"
+          cx="430"
+          cy="500"
+          r="7"
+          fill="#3bb55c"
+        />
+      </svg>
+
+      <div className="hero-lens__orb hero-lens__orb--1">
+        <span style={{ background: '#3cc4f2' }} />
+        Water &amp; Wastewater
+      </div>
+
+      <div className="hero-lens__orb hero-lens__orb--2">
+        <span style={{ background: '#7be08f' }} />
+        Solar &amp; Renewables
+      </div>
+
+      <div className="hero-lens__orb hero-lens__orb--3">
+        <span style={{ background: '#3fd384' }} />
+        Carbon &amp; ESG
+      </div>
+
+      <div className="hero-lens__orb hero-lens__orb--4">
+        <span style={{ background: '#1aa9df' }} />
+        Solid &amp; Hazardous Waste
+      </div>
+
+      <div className="hero-lens__orb hero-lens__orb--5">
+        <span style={{ background: '#9be7c0' }} />
+        SPCB &amp; Air
+      </div>
+
+      <div className="hero-lens__pill">
+        <b>94%</b> match
+      </div>
+    </div>
   )
 }
 
@@ -280,18 +414,9 @@ export default function Home() {
                 {t('homeHeroLabel')}
               </span>
 
-              {/* <h5 className="hero__title" data-reveal>
-                {t('homeHeroTitle')}
-              </h5> */}
-
-
               <h1 className="hero__title" data-reveal>
-                  ENVIQUO
-                  {/* <span className="hero__subtitle">
-                    By
-                    <small>SM Techsphere Pvt. Ltd.</small>
-                  </span> */}
-                </h1>
+                ENVIQUO
+              </h1>
 
               <p className="hero__tagline" data-reveal>
                 {t('homeHeroTagline')}
@@ -357,56 +482,9 @@ export default function Home() {
               </div>
             </div>
 
-            {/* PLATFORM FLOW */}
+            {/* HERO LENS — screenshot-style animated graphic */}
             <div className="hero__right" data-reveal>
-              <div className="platform-card">
-                <div className="platform-card__header">
-                  <div className="platform-dots">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                  </div>
-                  <span>{t('homePlatformFlow')}</span>
-                </div>
-
-                <div className="platform-flow">
-                  {workflowSteps.map((step, index) => (
-                    <div
-                      className="platform-flow__item"
-                      key={index}
-                      style={{ animationDelay: `${index * 0.08}s` }}
-                    >
-                      <div className="platform-flow__number">
-                        {String(index + 1).padStart(2, '0')}
-                      </div>
-                      <div className="platform-flow__text">{step}</div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="platform-security">
-                  <span>🔒</span>
-                  <p>{t('homePlatformSecurityMsg')}</p>
-                </div>
-              </div>
-
-              <div className="hero__info-cards">
-                <div className="info-card">
-                  <div className="info-card__icon">🔒</div>
-                  <div>
-                    <strong>{t('homeStrictMasking')}</strong>
-                    <span>{t('homeZeroSpam')}</span>
-                  </div>
-                </div>
-
-                <div className="info-card">
-                  <div className="info-card__icon">⚡</div>
-                  <div>
-                    <strong>{t('homeTimerTitle')}</strong>
-                    <span>{t('homeTimerSub')}</span>
-                  </div>
-                </div>
-              </div>
+              <HeroLens />
             </div>
           </div>
         </section>
@@ -750,9 +828,9 @@ export default function Home() {
 
                 <div className="contact-person-card" align="center">
                   <div className="contact-person-top">
-                     <div className="contact-person-avatar">
-                    <img src="/image.png" alt="ENVIQUO Logo" />
-                  </div>
+                    <div className="contact-person-avatar">
+                      <img src="/image.png" alt="ENVIQUO Logo" />
+                    </div>
                     <div>
                       <span className="contact-person-label">
                         {t('homeDirectContact')}
@@ -883,97 +961,92 @@ export default function Home() {
 
         {/* ================= FOOTER ================= */}
 
-        
-<footer className="footer">
-  <div className="section-container">
-    <div className="footer-main">
+        <footer className="footer">
+          <div className="section-container">
+            <div className="footer-main">
+              {/* Brand */}
+              <div className="footer-brand">
+                <Link to="/" className="footer-brand__logo">
+                  <img
+                    src="/image.png"
+                    alt="ENVIQUO"
+                    className="footer__logo-image"
+                  />
+                  <span>ENVIQUO SM PVT. LTD.</span>
+                </Link>
 
-      {/* Brand */}
-      <div className="footer-brand">
-        <Link to="/" className="footer-brand__logo">
-          <img
-            src="/image.png"
-            alt="ENVIQUO"
-            className="footer__logo-image"
-          />
-          <span>ENVIQUO SM PVT. LTD.</span>
-        </Link>
+                <p className="footer-brand__tagline">
+                  {t('footerTagline')}
+                </p>
+              </div>
 
-        <p className="footer-brand__tagline">
-          {t('footerTagline')}
-        </p>
-      </div>
+              {/* Platform */}
+              <div className="footer-column">
+                <h4>{t('footerPlatform')}</h4>
+                <Link to="/">{t('Home')}</Link>
+                <Link to="/solutions">{t('Domain')}</Link>
+                <Link to="/how-it-works">{t('About Us')}</Link>
+                <a href="#contact">{t('footerContactLink')}</a>
+              </div>
 
-      {/* Platform */}
-      <div className="footer-column">
-        <h4>{t('footerPlatform')}</h4>
-        <Link to="/">{t('Home')}</Link>
-        <Link to="/solutions">{t('Domain')}</Link>
-        <Link to="/how-it-works">{t('About Us')}</Link>
-        <a href="#contact">{t('footerContactLink')}</a>
-      </div>
+              {/* Join Network */}
+              <div className="footer-column">
+                <h4>{t('footerJoinNetwork')}</h4>
+                <Link to="/register/buyer">
+                  {t('Register as Buyer')}
+                </Link>
+                <Link to="/register/vendor">
+                  {t('Register as Vendor')}
+                </Link>
+                <Link to="/login">{t('Login')}</Link>
+              </div>
 
-      {/* Join Network */}
-      <div className="footer-column">
-        <h4>{t('footerJoinNetwork')}</h4>
-        <Link to="/register/buyer">
-          {t('Register as Buyer')}
-        </Link>
-        <Link to="/register/vendor">
-          {t('Register as Vendor')}
-        </Link>
-        <Link to="/login">{t('Login')}</Link>
-      </div>
+              {/* Legal Links */}
+              <div className="footer-column footer-legal">
+                <h4>Legal & Policies</h4>
 
-      {/* Legal Links */}
-      <div className="footer-column footer-legal">
-        <h4>Legal & Policies</h4>
+                <Link to="/privacy-policy">Privacy Policy</Link>
+                <Link to="/terms-and-conditions">
+                  Terms & Conditions
+                </Link>
+                <Link to="/buyer-vendor-policy">
+                  Buyer & Vendor Policy
+                </Link>
+                <Link to="/disclaimer">Disclaimer</Link>
+                <Link to="/copyright">Copyright Policy</Link>
+                <Link to="/contact-grievance">
+                  Contact & Grievance
+                </Link>
+              </div>
 
-        <Link to="/privacy-policy">Privacy Policy</Link>
-        <Link to="/terms-and-conditions">
-          Terms & Conditions
-        </Link>
-        <Link to="/buyer-vendor-policy">
-          Buyer & Vendor Policy
-        </Link>
-        <Link to="/disclaimer">Disclaimer</Link>
-        <Link to="/copyright">Copyright Policy</Link>
-        <Link to="/contact-grievance">
-          Contact & Grievance
-        </Link>
-      </div>
+              {/* Contact */}
+              <div className="footer-column footer-contact">
+                <h4>{t('footerContact')}</h4>
+                <p className="footer-contact__company">
+                  ENVIQUO SM PVT. LTD.
+                </p>
 
-      {/* Contact */}
-      <div className="footer-column footer-contact">
-        <h4>{t('footerContact')}</h4>
-        <p className="footer-contact__company">
-          ENVIQUO SM PVT. LTD.
-        </p>
+                <a
+                  className="footer-contact__email"
+                  href="mailto:support@enviquosm.com"
+                >
+                  <span className="footer-contact__icon">✉</span>
+                  support@enviquosm.com
+                </a>
 
-        <a
-          className="footer-contact__email"
-          href="mailto:support@enviquosm.com"
-        >
-          <span className="footer-contact__icon">✉</span>
-          support@enviquosm.com
-        </a>
+                <p className="footer-contact__country">
+                  {t('footerCountry')}
+                </p>
+              </div>
+            </div>
 
-        <p className="footer-contact__country">
-          {t('footerCountry')}
-        </p>
-      </div>
-    </div>
-
-    {/* Bottom Bar */}
-    <div className="footer-bottom">
-      <span>{t('footerRights')}</span>
-      <span>{t('footerDomains')}</span>
-    </div>
-  </div>
-</footer>
-
-
-        
+            {/* Bottom Bar */}
+            <div className="footer-bottom">
+              <span>{t('footerRights')}</span>
+              <span>{t('footerDomains')}</span>
+            </div>
+          </div>
+        </footer>
       </main>
     </>
   )
