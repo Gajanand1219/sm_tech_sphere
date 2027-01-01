@@ -563,3 +563,152 @@ html {
     height: 46px;
   }
 }
+
+
+
+
+/* =========================================================
+   ONLY REGISTER BUTTONS — Dynamic Colors
+   ========================================================= */
+
+/* ---- REGISTER AS BUYER — Blue → Green gradient ---- */
+.navbar__register--buyer {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  background: linear-gradient(115deg, #1aa9df 0%, #0292c6 45%, #139f58 100%);
+  background-size: 200% 100%;
+  background-position: 0 0;
+  border: 1px solid transparent;
+  box-shadow:
+    0 6px 18px rgba(2, 146, 198, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease,
+    background-position 0.5s ease;
+}
+
+.navbar__register--buyer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.navbar__register--buyer:hover {
+  background-position: 100% 0;
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 26px rgba(2, 146, 198, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.navbar__register--buyer:hover::after {
+  transform: translateX(120%);
+}
+
+/* ---- REGISTER AS VENDOR — Green gradient ---- */
+.navbar__register--vendor {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  background: linear-gradient(115deg, #0e8f4e 0%, #139f58 55%, #3bb55c 100%);
+  background-size: 200% 100%;
+  background-position: 0 0;
+  border: 1px solid transparent;
+  box-shadow:
+    0 6px 18px rgba(14, 143, 78, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease,
+    background-position 0.5s ease;
+}
+
+.navbar__register--vendor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.navbar__register--vendor:hover {
+  background-position: 100% 0;
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 26px rgba(14, 143, 78, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.navbar__register--vendor:hover::after {
+  transform: translateX(120%);
+}
+
+/* ---- MOBILE: Buyer button gradient ---- */
+.navbar__mobile-register--buyer {
+  background: linear-gradient(115deg, #1aa9df 0%, #0292c6 45%, #139f58 100%);
+  background-size: 200% 100%;
+  border: 1px solid transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(2, 146, 198, 0.30);
+}
+
+.navbar__mobile-register--buyer:hover,
+.navbar__mobile-register--buyer:active {
+  background-position: 100% 0;
+  box-shadow: 0 10px 22px rgba(2, 146, 198, 0.45);
+}
+
+/* ---- MOBILE: Vendor button gradient ---- */
+.navbar__mobile-register--vendor {
+  background: linear-gradient(115deg, #0e8f4e 0%, #139f58 55%, #3bb55c 100%);
+  background-size: 200% 100%;
+  border: 1px solid transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(14, 143, 78, 0.30);
+}
+
+.navbar__mobile-register--vendor:hover,
+.navbar__mobile-register--vendor:active {
+  background-position: 100% 0;
+  box-shadow: 0 10px 22px rgba(14, 143, 78, 0.45);
+}
